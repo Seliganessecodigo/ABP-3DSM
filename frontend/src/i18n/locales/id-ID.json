@@ -1,4 +1,7 @@
 {
+  "excel.download": "Ekspor ke Excel",
+  "excel.scope": "Mengekspor baris di halaman saat ini sesuai urutan tampilan.",
+  "excel.error": "Spreadsheet gagal dibuat. Coba lagi.",
   "language.label": "Bahasa",
   "theme.darkMode": "Mode gelap",
   "account": "Akun",
@@ -33,6 +36,7 @@
   "date.noObservation": "Tidak ada observasi",
   "state.ALL": "Semua",
   "state.AVAILABLE": "Tersedia",
+  "state.UNVERIFIED": "Belum ada pemeriksaan terbaru",
   "state.UNAVAILABLE": "Tidak tersedia",
   "state.NO_METRICS": "Tidak ada metrik",
   "state.REMOVED": "Dihapus",

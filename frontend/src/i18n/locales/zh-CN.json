@@ -1,4 +1,7 @@
 {
+  "excel.download": "导出到 Excel",
+  "excel.scope": "按显示顺序导出当前页的行。",
+  "excel.error": "无法生成电子表格，请重试。",
   "language.label": "语言",
   "theme.darkMode": "深色模式",
   "account": "账户",
@@ -37,6 +40,7 @@
   "date.noObservation": "暂无观测记录",
   "state.ALL": "全部",
   "state.AVAILABLE": "可用",
+  "state.UNVERIFIED": "近期未验证",
   "state.UNAVAILABLE": "不可用",
   "state.NO_METRICS": "无指标",
   "state.REMOVED": "已移除",

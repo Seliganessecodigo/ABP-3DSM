@@ -1,3 +1,4 @@
+import { TableExportButton } from '../../components/TableExportButton.tsx'
 import { CardIcon } from '../../components/CardIcon.tsx'
 import { ApplicationAnalysisActions } from './ApplicationAnalysisActions.tsx'
 import { faLayerGroup, faFilter } from '@fortawesome/free-solid-svg-icons'
@@ -12,7 +13,7 @@ import { RequestFeedback } from '../../components/RequestFeedback.tsx'
 import { LoadingState } from '../../components/LoadingState.tsx'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { selectCatalog, type ApplicationState as State, type CatalogQuery, type CatalogSortColumn } from '../../features/applications/catalog.ts'
+import { currentApplicationState, selectCatalog, type CatalogState as State, type CatalogQuery, type CatalogSortColumn } from '../../features/applications/catalog.ts'
 import { reasonLabel, stateLabel, stateIcons } from '../../features/applications/presentation.ts'
 import { formatDate } from '../../utils/formatDate.ts'
 import { readQuery, makeUrl, states } from './query.ts'
@@ -106,7 +107,7 @@ export function CatalogPage({ navigate }: Readonly<{ navigate: (url: string) => 
       requestAnimationFrame(() => { window.scrollTo(0, returnState.scrollY as number); link.focus({ preventScroll: true }) })
     } catch { window.sessionStorage.removeItem(catalogReturnKey) }
   }, [hasSnapshot, loading, result.items])
-  const counts = useMemo(() => Object.fromEntries(states.map(({ value }) => [value, value === 'ALL' ? applications.length : applications.filter((item) => item.state === value).length])) as Record<State | 'ALL', number>, [applications])
+  const counts = useMemo(() => Object.fromEntries(states.map(({ value }) => [value, value === 'ALL' ? applications.length : applications.filter((item) => currentApplicationState(item) === value).length])) as Record<State | 'ALL', number>, [applications])
   const update = (patch: Partial<CatalogQuery>) => setQuery((current) => ({ ...current, ...patch, dateRangeInvalid: false, page: patch.page ?? 1 }))
   const updateFilter = (patch: Partial<NonNullable<CatalogQuery['filters']>>) => setDraftFilters((current) => ({ ...current, ...patch }))
   const toggleSort = (column: CatalogSortColumn) => update({ sort: { column, direction: query.sort?.column === column && query.sort.direction === 'asc' ? 'desc' : 'asc' } })
@@ -150,7 +151,8 @@ export function CatalogPage({ navigate }: Readonly<{ navigate: (url: string) => 
     if (column === 'regionCode') return region(item)
     if (column === 'city') return item.location ? item.location.city ?? tCommon('location.cityUnknown') : tCommon('location.unknown')
     if (column === 'lastCheckedAt') return formatDate(item.lastCheckedAt, i18n.resolvedLanguage ?? 'pt-BR', tCommon('date.noObservation'), query.timeZone)
-    return <><details className={styles['state-details']}><summary><span className={`state-badge state-${item.state.toLowerCase()}`}><span aria-hidden="true">{stateIcons[item.state]}</span>{stateLabel(item.state, tCommon)}</span></summary><div className={styles['state-metadata']}><small>{reasonLabel(item.reason, tCommon)}</small><small>{tCommon('date.lastObservation')}: {formatDate(item.lastObservationAt, i18n.resolvedLanguage ?? 'pt-BR', tCommon('date.noObservation'))}</small>{!item.isCalculable && <small>{tCommon('calculability.unavailable')}</small>}</div></details>{item.isStale && <small className={styles['stale-label']}>{tCommon('freshness.stale')}</small>}</>
+    const state = currentApplicationState(item)
+    return <><details className={styles['state-details']}><summary><span className={`state-badge state-${state.toLowerCase()}`}><span aria-hidden="true">{stateIcons[state]}</span>{stateLabel(state, tCommon)}</span></summary><div className={styles['state-metadata']}><small>{reasonLabel(item.reason, tCommon)}</small><small>{tCommon('date.lastObservation')}: {formatDate(item.lastObservationAt, i18n.resolvedLanguage ?? 'pt-BR', tCommon('date.noObservation'))}</small>{!item.isCalculable && <small>{tCommon('calculability.unavailable')}</small>}</div></details>{item.isStale && state !== 'UNVERIFIED' && <small className={styles['stale-label']}>{tCommon('freshness.stale')}</small>}</>
   }
   const historyLink = (item: (typeof applications)[number]) => {
     const url = new URL(analysisNavigationUrl('/history', window.location), window.location.origin)
@@ -203,10 +205,11 @@ export function CatalogPage({ navigate }: Readonly<{ navigate: (url: string) => 
     {!loading && hasSnapshot && applications.length === 0 && <RequestFeedback state="empty"><h2>{tCatalog('emptyTitle')}</h2><p>{tCatalog('empty')}</p></RequestFeedback>}
     {!loading && hasSnapshot && applications.length > 0 && result.total === 0 && <RequestFeedback state="empty"><h2>{tCatalog('noResults')}</h2><p>{tCatalog('adjustFilters')}</p></RequestFeedback>}
     {!loading && hasSnapshot && result.total > 0 && <>
-      <div data-help="catalog-table" className={styles['table-wrap']}><table><thead><tr>{columns.map((column) => {
+      <TableExportButton tableId="catalog" />
+      <div data-help="catalog-table" className={styles['table-wrap']}><table id="catalog"><thead><tr>{columns.map((column) => {
         const sort = columnSort(column.key)
         return <th scope="col" key={column.key} aria-sort={sort.ariaSort}><SortButton state={sort.ariaSort} onClick={() => toggleSort(column.key)}>{columnLabel(column)}</SortButton></th>
-      })}<th scope="col">{tCatalog('actions')}</th></tr></thead><tbody>{result.items.map((item) => <tr key={item.id} data-catalog-row-id={item.id}>{columns.map(({ key }) => <td key={key}>{displayCell(item, key)}</td>)}<td><div data-help="application-actions" className={styles.rowActions}>{detailLink(item)}{historyLink(item)}{analysisActions(item)}</div></td></tr>)}</tbody></table></div>
+      })}<th scope="col" data-export-ignore>{tCatalog('actions')}</th></tr></thead><tbody>{result.items.map((item) => <tr key={item.id} data-catalog-row-id={item.id}>{columns.map(({ key }) => <td key={key}>{displayCell(item, key)}</td>)}<td data-export-ignore><div data-help="application-actions" className={styles.rowActions}>{detailLink(item)}{historyLink(item)}{analysisActions(item)}</div></td></tr>)}</tbody></table></div>
       <div data-help="catalog-table" className={styles['mobile-cards']}>{result.items.map((item) => <article className={styles['mobile-card']} key={item.id}><h2><CardIcon icon={faLayerGroup} size="small" inline />{item.name}</h2><PersonalAlertBadges application={personalAlertsById.get(item.id)} />{columns.slice(1).map((column) => <div className={styles['mobile-field']} key={column.key}><strong>{columnLabel(column)}:</strong> {displayCell(item, column.key)}</div>)}<div data-help="application-actions" className={styles.rowActions}>{detailLink(item)}{historyLink(item)}{analysisActions(item)}</div></article>)}</div>
       <Pagination page={result.page} pageCount={result.pageCount} onPageChange={page => update({ page })}
         summary={tCatalog('range', { start: (result.page - 1) * (query.pageSize === 'all' ? result.total : query.pageSize) + 1, end: Math.min(result.page * (query.pageSize === 'all' ? result.total : query.pageSize), result.total), count: result.total })}

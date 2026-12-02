@@ -1,4 +1,7 @@
 {
+  "excel.download": "Excel にエクスポート",
+  "excel.scope": "現在のページの行を表示順にエクスポートします。",
+  "excel.error": "スプレッドシートを作成できませんでした。もう一度お試しください。",
   "language.label": "言語",
   "theme.darkMode": "ダークモード",
   "account": "アカウント",
@@ -37,6 +40,7 @@
   "date.noObservation": "確認データなし",
   "state.ALL": "すべて",
   "state.AVAILABLE": "利用可能",
+  "state.UNVERIFIED": "最近の確認なし",
   "state.UNAVAILABLE": "利用不可",
   "state.NO_METRICS": "メトリクスなし",
   "state.REMOVED": "削除済み",

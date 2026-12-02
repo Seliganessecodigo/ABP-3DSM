@@ -1,4 +1,7 @@
 {
+  "excel.download": "Esporta in Excel",
+  "excel.scope": "Esporta le righe della pagina corrente nell’ordine visualizzato.",
+  "excel.error": "Impossibile creare il foglio di calcolo. Riprova.",
   "language.label": "Lingua",
   "theme.darkMode": "Modalità scura",
   "account": "Account",
@@ -37,6 +40,7 @@
   "date.noObservation": "Nessuna osservazione",
   "state.ALL": "Tutte",
   "state.AVAILABLE": "Disponibile",
+  "state.UNVERIFIED": "Nessuna verifica recente",
   "state.UNAVAILABLE": "Non disponibile",
   "state.NO_METRICS": "Senza metriche",
   "state.REMOVED": "Rimossa",

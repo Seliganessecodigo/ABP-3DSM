@@ -1,4 +1,7 @@
 {
+  "excel.download": "Excel로 내보내기",
+  "excel.scope": "현재 페이지의 행을 표시된 순서대로 내보냅니다.",
+  "excel.error": "스프레드시트를 만들 수 없습니다. 다시 시도하세요.",
   "language.label": "언어",
   "theme.darkMode": "다크 모드",
   "account": "계정",
@@ -33,6 +36,7 @@
   "date.noObservation": "관측 없음",
   "state.ALL": "전체",
   "state.AVAILABLE": "사용 가능",
+  "state.UNVERIFIED": "최근 확인 없음",
   "state.UNAVAILABLE": "사용 불가",
   "state.NO_METRICS": "지표 없음",
   "state.REMOVED": "제거됨",

@@ -1,4 +1,7 @@
 {
+  "excel.download": "Экспортировать в Excel",
+  "excel.scope": "Экспортирует строки текущей страницы в порядке отображения.",
+  "excel.error": "Не удалось создать таблицу. Повторите попытку.",
   "language.label": "Язык",
   "theme.darkMode": "Тёмный режим",
   "account": "Аккаунт",
@@ -33,6 +36,7 @@
   "date.noObservation": "Нет наблюдений",
   "state.ALL": "Все",
   "state.AVAILABLE": "Доступно",
+  "state.UNVERIFIED": "Нет недавней проверки",
   "state.UNAVAILABLE": "Недоступно",
   "state.NO_METRICS": "Нет метрик",
   "state.REMOVED": "Удалено",
